@@ -10,6 +10,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
+from .coordinator import is_hidden
 
 
 async def async_setup_entry(
@@ -20,26 +21,29 @@ async def async_setup_entry(
     coordinator = hass.data[DOMAIN][entry.entry_id]
 
     async_add_entities(
-        [ParcelSummarySensor(coordinator)],
+        [ParcelSummarySensor(coordinator), ParcelAllSensor(coordinator)],
         update_before_add=True,
     )
 
 
 class ParcelSummarySensor(CoordinatorEntity, SensorEntity):
-    """Single entity representing all Parcel deliveries."""
+    """All Parcel deliveries except the ones marked hidden."""
 
     _attr_name = "Parcel Deliveries"
     _attr_unique_id = "parcelapp_deliveries"
     _attr_icon = "mdi:package-variant-closed"
 
+    def _deliveries(self):
+        return [d for d in self.coordinator.data or [] if not is_hidden(d)]
+
     @property
     def state(self):
-        deliveries = self.coordinator.data or []
+        deliveries = self._deliveries()
         return len(deliveries)
 
     @property
     def extra_state_attributes(self):
-        deliveries = self.coordinator.data or []
+        deliveries = self._deliveries()
         parsed = []
 
         for delivery in deliveries:
@@ -105,3 +109,13 @@ class ParcelSummarySensor(CoordinatorEntity, SensorEntity):
         return {
             "deliveries": parsed
         }
+
+
+class ParcelAllSensor(ParcelSummarySensor):
+    """Every delivery, hidden ones included: for a private dashboard."""
+
+    _attr_name = "Parcel Deliveries All"
+    _attr_unique_id = "parcelapp_deliveries_all"
+
+    def _deliveries(self):
+        return self.coordinator.data or []

@@ -39,6 +39,16 @@ NOT_DELIVERED_CONTAINS = (
     "one business day later",
 )
 
+# Put this anywhere in a package's name in the Parcel app to keep it out of
+# sensor.parcel_deliveries, and so out of every card and count that reads it.
+# Only sensor.parcel_deliveries_all still lists it.
+HIDE_MARK = "\U0001F381"  # wrapped gift emoji
+
+
+def is_hidden(delivery: dict) -> bool:
+    return HIDE_MARK in str(delivery.get("description") or "")
+
+
 def _coerce_int(value):
     try:
         return int(value)

@@ -13,6 +13,7 @@ A Parcel App premium subscription is required for API access (see their website 
 - Full delivery attributes per package: tracking number, carrier, description, expected date, days to delivery, event timeline
 - Robust delivered detection that avoids false positives (e.g. "will be delivered one business day later" is not treated as delivered)
 - Configurable filter mode: `active` (in-transit only) or `recent` (includes recently delivered)
+- Hide surprises: put 🎁 in a package's name to keep it off shared dashboards
 - Manual refresh via the `parcelapp.refresh` service call
 - Polls automatically every 5 minutes
 
@@ -60,6 +61,12 @@ The `sensor.parcel_deliveries` state is the count of packages. The full data is 
 | `latest_event` | string | Most recent tracking event text |
 | `events` | list | Full event timeline — each item has `event` and `description` |
 | `delivered` | boolean | Whether the package is considered delivered |
+
+### Hiding gifts
+
+Put 🎁 anywhere in a package's name in the Parcel app. On the next refresh the package is left out of `sensor.parcel_deliveries`, so it disappears from the bundled card and from any template or count that reads that sensor. Remove the 🎁 to bring it back.
+
+`sensor.parcel_deliveries_all` has the same attributes and always lists every package, hidden ones included. Use it only on a dashboard that the recipient won't see.
 
 ### Example automation
 
