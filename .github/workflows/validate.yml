@@ -16,7 +16,7 @@ jobs:
     steps:
       # The integration lives in the repository root (content_in_root), and
       # hassfest wants the folder to be named after the domain.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           path: custom_components/parcelapp
       - uses: home-assistant/actions/hassfest@master
@@ -28,3 +28,6 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
+          # No license has been chosen for this repository yet; remove this
+          # line once a LICENSE file is added.
+          ignore: license
