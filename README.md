@@ -2,7 +2,7 @@
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=petergCA&repository=parcelapp&category=integration)
 
-A Home Assistant integration that pulls your active deliveries from [Parcel App](https://parcelapp.net) and exposes them as a sensor with full delivery detail attributes — plus a bundled Lovelace dashboard card, so one install gives you both the data and the UI.
+A Home Assistant integration that pulls your active deliveries from [Parcel App](https://parcel.app) and exposes them as a sensor with full delivery detail attributes — plus a bundled Lovelace dashboard card, so one install gives you both the data and the UI.
 
 A Parcel App premium subscription is required for API access (see their website for pricing). This integration is not affiliated with Parcel App — just built by a passionate user who wanted to track their deliveries in Home Assistant.
 
@@ -20,8 +20,8 @@ A Parcel App premium subscription is required for API access (see their website 
 
 ## Requirements
 
-- [Parcel App](https://parcelapp.net) account with an API key
-  *(In the Parcel App: Settings → Integrations → API)*
+- Home Assistant 2024.7 or newer
+- A [Parcel](https://parcel.app) premium account and its API key, which you create at [web.parcelapp.net](https://web.parcelapp.net)
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation

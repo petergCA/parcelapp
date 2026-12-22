@@ -1,20 +1,24 @@
 {
   "domain": "parcelapp",
   "name": "Parcel App Delivery Tracker",
-  "version": "0.2.5",
-  "requirements": [
-    "requests"
+  "categories": [
+    "productivity_information"
+  ],
+  "codeowners": [
+    "@petergCA"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "cloud"
   ],
   "dependencies": [
     "http",
     "lovelace"
   ],
-  "config_flow": true,
-  "documentation": "https://parcelapp.net/help/api-view-deliveries.html",
+  "documentation": "https://github.com/petergCA/parcelapp",
+  "integration_type": "service",
   "iot_class": "cloud_polling",
-  "homeassistant": "2024.6.0",
-  "codeowners": [
-    "@petergCA"
-  ],
-  "issue_tracker": "https://github.com/petergCA/parcelapp/issues"
+  "issue_tracker": "https://github.com/petergCA/parcelapp/issues",
+  "requirements": [],
+  "version": "0.2.6"
 }

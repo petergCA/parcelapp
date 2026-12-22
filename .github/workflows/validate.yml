@@ -1,0 +1,30 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  hassfest:
+    name: Hassfest
+    runs-on: ubuntu-latest
+    steps:
+      # The integration lives in the repository root (content_in_root), and
+      # hassfest wants the folder to be named after the domain.
+      - uses: actions/checkout@v4
+        with:
+          path: custom_components/parcelapp
+      - uses: home-assistant/actions/hassfest@master
+
+  marketplace:
+    name: Marketplace (HACS action)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration

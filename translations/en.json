@@ -7,7 +7,7 @@
           "filter_mode": "Deliveries to show"
         },
         "data_description": {
-          "api_key": "Your Parcel API key. Parcel premium is required."
+          "api_key": "Create it at web.parcelapp.net. Parcel premium is required."
         }
       },
       "reconfigure": {

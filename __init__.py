@@ -5,6 +5,7 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.components.http import StaticPathConfig
+from homeassistant.helpers import config_validation as cv
 from homeassistant.loader import async_get_integration
 
 from .const import DOMAIN, SERVICE_REFRESH
@@ -13,6 +14,9 @@ from .coordinator import ParcelDataCoordinator
 _LOGGER = logging.getLogger(__name__)
 
 CARD_URL = "/parcelapp/parcelapp_card.js"
+
+# Set up from the UI only; there is no YAML configuration.
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def _async_register_card(hass: HomeAssistant) -> None:
