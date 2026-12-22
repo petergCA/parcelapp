@@ -1,6 +1,6 @@
 # Parcel App Delivery Tracker
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=petergCA&repository=parcelapp&category=integration)
 
 A Home Assistant integration that pulls your active deliveries from [Parcel App](https://parcelapp.net) and exposes them as a sensor with full delivery detail attributes — plus a bundled Lovelace dashboard card, so one install gives you both the data and the UI.
 
@@ -23,22 +23,36 @@ A Parcel App premium subscription is required for API access (see their website 
 - [Parcel App](https://parcelapp.net) account with an API key
   *(In the Parcel App: Settings → Integrations → API)*
 
-## Installation via HACS
+<!-- ha-marketplace:exclude-start -->
+## Installation
+
+### Home Assistant 2026.11 or newer (Marketplace)
+
+1. Go to **Settings → Marketplace** and select **Add from link**
+2. Enter `https://github.com/petergCA/parcelapp` and select **Add**
+3. Open **Parcel App Delivery Tracker** and select **Install**
+4. Restart Home Assistant
+
+### Home Assistant 2026.10 or older (HACS)
 
 1. In HACS, go to the three-dot menu → **Custom repositories**
 2. Add `https://github.com/petergCA/parcelapp` with category **Integration**
 3. Click **Install** on the Parcel App Delivery Tracker entry
 4. Restart Home Assistant
-5. Go to **Settings → Devices & Services → Add Integration** and search for **Parcel App**
-6. Enter your API key and choose a filter mode
 
-## Manual Installation
+### Manual
 
 1. Download the [latest release](https://github.com/petergCA/parcelapp/releases/latest) and unzip
 2. Copy the `parcelapp/` folder into `/config/custom_components/`
 3. Restart Home Assistant
-4. Go to **Settings → Devices & Services → Add Integration** and search for **Parcel App**
-5. Enter your API key and choose a filter mode
+
+Later releases show up under **Settings → Updates** (or in HACS). Restart Home Assistant after each update.
+<!-- ha-marketplace:exclude-end -->
+
+## Setup
+
+1. Go to **Settings → Devices & Services → Add Integration** and search for **Parcel App**
+2. Enter your API key and choose which deliveries to show
 
 ## Configuration
 
@@ -107,7 +121,7 @@ service: parcelapp.refresh
 
 The integration ships with the **ParcelApp Card** — a Lovelace card with carrier icons, delivery timeline, and tap-to-expand event history. It is served at `/parcelapp/parcelapp_card.js` and registered as a dashboard resource automatically on startup (storage-mode dashboards; YAML-mode users add the resource manually). No separate install needed.
 
-> **Upgrading from the standalone card?** If you previously installed [parcelapp_card](https://github.com/petergCA/parcelapp_card) via HACS, remove it there (HACS also removes its resource entry) — the bundled card replaces it.
+> **Upgrading from the standalone card?** If you previously installed [parcelapp_card](https://github.com/petergCA/parcelapp_card) through HACS or the Marketplace, remove it there (its dashboard resource entry is removed with it) — the bundled card replaces it.
 
 If the dashboard shows **"Custom element doesn't exist: parcelapp-card"**, make sure you are on v0.2.1 or later (v0.2.0 failed to register the card resource on Home Assistant 2026.7+), restart Home Assistant, and hard-refresh the browser (Ctrl/Cmd+Shift+R).
 
