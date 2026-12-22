@@ -28,6 +28,3 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # No license has been chosen for this repository yet; remove this
-          # line once a LICENSE file is added.
-          ignore: license
