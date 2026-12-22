@@ -13,9 +13,10 @@ A Parcel App premium subscription is required for API access (see their website 
 - Full delivery attributes per package: tracking number, carrier, description, expected date, days to delivery, event timeline
 - Robust delivered detection that avoids false positives (e.g. "will be delivered one business day later" is not treated as delivered)
 - Configurable filter mode: `active` (in-transit only) or `recent` (includes recently delivered)
+- Reconfigure in place: enter a new API key or switch the filter mode without removing the integration
 - Hide surprises: put 🎁 in a package's name to keep it off shared dashboards
 - Manual refresh via the `parcelapp.refresh` service call
-- Polls automatically every 5 minutes
+- Polls automatically every 10 minutes (the Parcel API allows 20 requests per hour)
 
 ## Requirements
 
@@ -45,6 +46,18 @@ A Parcel App premium subscription is required for API access (see their website 
 |---|---|---|
 | `api_key` | Your Parcel App API key | required |
 | `filter_mode` | `active` (in-transit only) or `recent` (includes delivered) | `recent` |
+
+### Changing the API key or filter mode
+
+You don't need to remove the integration to change either setting:
+
+1. Go to **Settings → Devices & Services → Parcel App Delivery Tracker**
+2. Open the three-dot menu on the entry and choose **Reconfigure**
+3. Enter a new API key, pick a different filter mode, or both, then submit
+
+Leave the API key field blank to keep the key you already have. A new key is checked with Parcel before it is saved, so a mistyped key is rejected and your current setup keeps working. The integration then reloads by itself; your sensors, their history and your dashboards are unchanged.
+
+Checking a new key uses one of the 20 requests per hour that Parcel allows. If Parcel is rate limiting you, the form says so and saves nothing; try again later.
 
 ## Sensor Attributes
 

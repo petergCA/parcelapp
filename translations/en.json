@@ -1,0 +1,44 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "api_key": "API key",
+          "filter_mode": "Deliveries to show"
+        },
+        "data_description": {
+          "api_key": "Your Parcel API key. Parcel premium is required."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Parcel App",
+        "description": "Enter a new API key, change which deliveries are shown, or both. Your sensors and dashboards stay as they are.",
+        "data": {
+          "api_key": "New API key",
+          "filter_mode": "Deliveries to show"
+        },
+        "data_description": {
+          "api_key": "Leave blank to keep the current key."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Parcel did not accept this API key. Check it and try again.",
+      "cannot_connect": "Could not reach Parcel. Check your connection and try again.",
+      "rate_limited": "Parcel is limiting requests right now (it allows 20 per hour). Nothing was changed; try again in about 45 minutes.",
+      "unknown": "Parcel gave an unexpected answer. Nothing was changed; see the Home Assistant log for details."
+    },
+    "abort": {
+      "reconfigure_successful": "Saved. Parcel App has been reloaded with the new settings.",
+      "entry_not_found": "This Parcel App entry no longer exists."
+    }
+  },
+  "selector": {
+    "filter_mode": {
+      "options": {
+        "active": "Active: only deliveries still on the way",
+        "recent": "Recent: also includes recently delivered"
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "domain": "parcelapp",
   "name": "Parcel App Delivery Tracker",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "requirements": [
     "requests"
   ],
@@ -14,7 +14,7 @@
   "iot_class": "cloud_polling",
   "homeassistant": "2024.6.0",
   "codeowners": [
-    "@peterlgray"
+    "@petergCA"
   ],
-  "issue_tracker": "https://github.com/petergCA/ha-parcelapp/issues"
+  "issue_tracker": "https://github.com/petergCA/parcelapp/issues"
 }
